@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply m-0 p-0 overflow-hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-text-muted;
+  }
+
+  .light ::-webkit-scrollbar-thumb {
+    @apply bg-light-border;
+  }
+
+  .light ::-webkit-scrollbar-thumb:hover {
+    @apply bg-light-text-muted;
+  }
+}
+
+@layer components {
+  /* Title bar drag region */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-dark-surface border border-dark-border rounded-lg;
+  }
+
+  .light .card {
+    @apply bg-light-surface border-light-border;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply bg-accent-green/20 text-accent-green;
+  }
+
+  .badge-blue {
+    @apply bg-accent-blue/20 text-accent-blue;
+  }
+
+  .badge-red {
+    @apply bg-accent-red/20 text-accent-red;
+  }
+
+  .badge-yellow {
+    @apply bg-accent-yellow/20 text-accent-yellow;
+  }
+
+  .badge-orange {
+    @apply bg-accent-orange/20 text-accent-orange;
+  }
+
+  /* Button styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-3 py-1.5 rounded-md text-sm font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-accent-red text-white hover:bg-accent-red-dark;
+  }
+
+  .btn-secondary {
+    @apply bg-accent-orange text-white hover:bg-accent-orange-dark;
+  }
+
+  .btn-danger {
+    @apply bg-accent-red-dark text-white hover:bg-accent-red;
+  }
+
+  .btn-ghost {
+    @apply text-dark-text-secondary hover:text-dark-text-primary hover:bg-dark-surface-hover;
+  }
+
+  .light .btn-ghost {
+    @apply text-light-text-secondary hover:text-light-text-primary hover:bg-light-surface-hover;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-3 py-2 bg-dark-bg-tertiary border border-dark-border rounded-md text-dark-text-primary placeholder-dark-text-muted focus:outline-none focus:ring-2 focus:ring-accent-red/50 focus:border-accent-red;
+  }
+
+  .light .input {
+    @apply bg-light-bg-tertiary border-light-border text-light-text-primary placeholder-light-text-muted;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

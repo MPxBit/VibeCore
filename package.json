@@ -1,0 +1,17 @@
+{
+  "name": "vibecore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-platform port and process management for developers",
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter vibecore-ui dev\" \"pnpm --filter vibecore-electron dev\"",
+    "build": "pnpm --filter vibecore-ui build && pnpm --filter vibecore-electron build",
+    "build:rust": "cd rust-agent && cargo build --release",
+    "build:all": "pnpm build:rust && pnpm build",
+    "package": "pnpm build:all && pnpm --filter vibecore-electron package",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

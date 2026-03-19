@@ -1,0 +1,7 @@
+packages:
+  - electron
+  - ui
+
+onlyBuiltDependencies:
+  - electron
+  - esbuild
